@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>Admin - Amar TechLife</title>
+<style>body{background:#070714;color:#fff;font-family:sans-serif;padding:20px}.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:20px;background:#12122a}th,td{padding:12px;text-align:left;border-bottom:1px solid #333;font-size:14px}input,button{padding:10px;border-radius:8px;border:0}button{background:#7c3aed;color:#fff;cursor:pointer}a{color:#4ade80}</style></head><body>
+<h1>Amar TechLife - Admin</h1>
+<input id="key" type="password" placeholder="Admin password"> <button id="load">View Leads</button>
+<p id="count"></p>
+<div class="wrap"><table><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Service</th><th>Message</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+<script>
+const $=id=>document.getElementById(id);
+const call=(url,method='GET')=>fetch(url,{method,headers:{'x-admin-key':$('key').value}});
+async function load(){
+  try{
+    const res=await call('/api/leads');
+    if(!res.ok){$('rows').replaceChildren();$('count').textContent=res.status===401?'Wrong password':'Error, please try again later';return;}
+    const leads=await res.json();
+    $('count').textContent='Total Leads: '+leads.length;
+    $('rows').replaceChildren(...leads.map(l=>{
+      const tr=document.createElement('tr');
+      [l.date,l.name,l.phone,l.service,l.message].forEach(v=>tr.insertCell().textContent=v||'');
+      const a=document.createElement('a');a.href='https://wa.me/91'+l.phone;a.target='_blank';a.textContent=l.phone;tr.cells[2].replaceChildren(a);
+      const b=document.createElement('button');b.textContent='Delete';
+      b.onclick=async()=>{await call('/api/leads/'+l.id,'DELETE');load();};
+      tr.insertCell().append(b);return tr;
+    }));
+  }catch(e){$('count').textContent='Could not connect to the server';}
+}
+$('load').onclick=load;
+</script></body></html>
