@@ -2,6 +2,9 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amar TechLife | AI Agency - AI Agent, Chatbot, Automation</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#06060f">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="description" content="Amar TechLife: AI chatbot, AI agent, automation, voice agent and dashboard services, Jalandhar, Punjab.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white'>A</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -70,9 +73,10 @@ section{scroll-margin-top:70px}.about{max-width:700px;margin:auto;text-align:cen
   <p>Python, SQL, Power BI, Excel</p>
 </div>
 <div class="card">
-  <img src="resume.png" alt="Resume" style="width:100%;border-radius:12px">
-  <h3>Download Resume</h3>
-  <p>Python, SQL, Power BI, Excel</p>
+  <img src="resume.png" alt="Resume preview" style="width:100%;border-radius:12px">
+  <h3>My Resume</h3>
+  <p>Data Analyst resume (PDF)</p>
+  <a href="resume.pdf" download="Amarjeet_Kumar_Resume.pdf" class="btn" style="display:inline-block;margin-top:12px">Download Resume</a>
 </div>
 </div></section>
 <section class="section" id="about"><h2>About <span>Me</span></h2><p class="about" style="margin-top:20px">I’m Amarjeet, an MCA student at PTU. I work on data analytics and AI solutions.</p></section>
@@ -183,4 +187,14 @@ document.getElementById('leadForm').addEventListener('submit',async e=>{
   };
 }
 </script>
-</body></html>
+<button id="install" class="btn" style="display:none;position:fixed;left:20px;bottom:20px;z-index:100;color:#fff">Install App</button>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+{
+  const installButton = document.getElementById('install');
+  let prompt_;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt_ = e; installButton.style.display = 'block'; });
+  installButton.onclick = () => { prompt_.prompt(); installButton.style.display = 'none'; };
+  addEventListener('appinstalled', () => installButton.style.display = 'none');
+}
+</script></body></html>
