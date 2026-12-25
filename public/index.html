@@ -37,7 +37,7 @@ section{scroll-margin-top:70px}.about{max-width:700px;margin:auto;text-align:cen
 <img src="photo.webp" alt="Amarjeet" width="165" height="165" class="profile-pic"><br><span class="badge">✨ MCA • AI Developer • Jalandhar, Punjab</span>
 <h1>Hi, I’m Amarjeet<br><span>Make Life Easier with AI.</span></h1>
 <p>Founder of Amar TechLife. I build AI chatbots, AI agents, automations, voice agents and dashboards for businesses and students.</p>
-<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="#services" class="btn">View Services →</a><a href="https://wa.me/918709798541" target="_blank" rel="noopener" class="btn" style="background:rgba(255,255,255,.08)">WhatsApp Me</a></div>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="#services" class="btn">View Services →</a><a href="https://wa.me/918709798541" target="_blank" rel="noopener" class="btn" style="background:rgba(255,255,255,.08)">WhatsApp Me</a><a href="resume.pdf" download="Amarjeet_Kumar_Resume.pdf" class="btn">Download Resume</a></div>
 </div></section>
 <section class="section" id="services"><h2>Our <span>Services</span></h2><p class="sub">Trending AI solutions for 2026 at affordable prices</p><div class="grid">
 <div class="card"><div style="font-size:36px">🤖</div><h3>AI Agent Developer</h3><p>A custom AI agent that controls your phone and laptop.</p><div class="price">Starting ₹4,999</div></div>
@@ -67,6 +67,11 @@ section{scroll-margin-top:70px}.about{max-width:700px;margin:auto;text-align:cen
 <div class="card">
   <img src="travel.png" alt="Travel Helper" style="width:100%;border-radius:12px">
   <h3>Travel Helper</h3>
+  <p>Python, SQL, Power BI, Excel</p>
+</div>
+<div class="card">
+  <img src="resume.png" alt="Resume" style="width:100%;border-radius:12px">
+  <h3>Download Resume</h3>
   <p>Python, SQL, Power BI, Excel</p>
 </div>
 </div></section>
@@ -101,5 +106,81 @@ document.getElementById('leadForm').addEventListener('submit',async e=>{
     msg.textContent='❌ Request not sent. Please message me using the WhatsApp button.';
   }
 });
+</script>
+<style>
+.btn, #leadForm button{
+  border-radius:40px;border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.45);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .4s,box-shadow .4s;
+}
+.btn:hover, #leadForm button:hover{transform:translateY(-3px) scale(1.04);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 10px 30px rgba(168,85,247,.45)}
+.btn:active, #leadForm button:active{transform:scale(.93)}
+#leadForm button.sent{background:#059669;animation:pop .6s}
+@keyframes pop{40%{transform:scale(1.08,.9)}70%{transform:scale(.97,1.04)}}
+@media(prefers-reduced-motion:reduce){.btn,#leadForm button{transition:none;animation:none}}
+</style>
+<script>
+{
+  const button = document.querySelector('#leadForm button');
+  const message = document.getElementById('msg');
+  const label = button.textContent;
+  new MutationObserver(() => {
+    if (!message.textContent.startsWith('✅')) return;
+    button.classList.add('sent');
+    button.textContent = '✓ Sent';
+    setTimeout(() => { button.classList.remove('sent'); button.textContent = label; }, 3000);
+  }).observe(message, { childList: true });
+}
+</script>
+<style>
+#services .card{cursor:pointer}
+#info{margin:auto;max-width:420px;width:90%;background:#12122a;color:#fff;border:1px solid #a855f7;border-radius:18px;padding:25px;line-height:1.6}
+#info::backdrop{background:rgba(0,0,0,.7)}
+#info ul{margin:12px 0 20px 18px}
+#info button{padding:10px 18px;border-radius:30px;border:0;cursor:pointer;margin-right:8px;background:#7c3aed;color:#fff}
+.more{margin-top:14px;padding:9px 18px;border-radius:30px;border:1px solid #a855f7;background:none;color:#fff;cursor:pointer}
+</style>
+<dialog id="info"><h3></h3><ul></ul><button id="ask">Enquire Now</button><button id="close">Close</button></dialog>
+<script>
+{
+  const details = {
+    voice: ['Answers calls in Hindi and English', 'Books appointments', 'Useful for clinics, salons and shops'],
+    chatbot: ['Works on your website or WhatsApp', 'Answers common customer questions', 'Collects customer leads'],
+    automation: ['Connects forms, WhatsApp, Sheets and email', 'Built with n8n', 'Reduces repetitive manual work'],
+    dashboard: ['Interactive charts and reports', 'Built with Power BI, Python or Excel', 'Helps you understand your data'],
+    resume: ['ATS-friendly resume', 'LinkedIn profile optimization', 'Tailored to your target role'],
+    agent: ['Custom AI agent for your tasks', 'Can control phone and laptop actions', 'Built around your workflow']
+  };
+  const box = document.getElementById('info');
+  document.querySelectorAll('#services .card').forEach(card => {
+    const title = card.querySelector('h3').textContent;
+    const key = Object.keys(details).find(k => title.toLowerCase().includes(k));
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'more';
+    more.textContent = 'Know More';
+    card.append(more);
+    card.addEventListener('click', () => {
+      box.querySelector('h3').textContent = title;
+      box.querySelector('ul').replaceChildren(...(details[key] || ['Contact me for details']).map(text => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        return li;
+      }));
+      box.showModal();
+    });
+  });
+  document.getElementById('close').onclick = () => box.close();
+  document.getElementById('ask').onclick = () => {
+    const title = box.querySelector('h3').textContent.toLowerCase();
+    const option = [...document.getElementById('service').options].find(o =>
+      title.includes(o.text.toLowerCase().replace('ai ', '').split(' ')[0]));
+    if (title.includes('voice')) document.getElementById('service').value = 'Voice Agent';
+    else if (option) document.getElementById('service').value = option.value;
+    box.close();
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  };
+}
 </script>
 </body></html>
