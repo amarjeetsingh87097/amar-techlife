@@ -80,6 +80,47 @@ section{scroll-margin-top:70px}.about{max-width:700px;margin:auto;text-align:cen
 </div>
 </div></section>
 <section class="section" id="about"><h2>About <span>Me</span></h2><p class="about" style="margin-top:20px">I’m Amarjeet, an MCA student at PTU. I work on data analytics and AI solutions.</p></section>
+<section class="section" id="how"><h2>How It <span>Works</span></h2><p class="sub">Tap a step to see what happens</p>
+<div class="steps"><div class="bar"><i></i></div>
+<div class="step"><button type="button" aria-expanded="false"><b>1</b><span>Request</span></button><div class="info"><p>Send the form or message me on WhatsApp.</p><p>Tell me what you need and when you need it.</p></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b>2</b><span>Discussion</span></button><div class="info"><p>We agree on the work, price, timeline and advance payment.</p><p>We also decide how many changes are included.</p></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b>3</b><span>Demo</span></button><div class="info"><p>You see a preview before the final delivery.</p><p>Share your feedback so I can make the agreed changes.</p></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b>4</b><span>Delivery</span></button><div class="info"><p>After payment, you get your files, link or setup.</p><p>I show you how to use it.</p></div></div>
+<button type="button" class="btn" id="next" style="color:#fff;display:block;margin:20px auto 0">Next Step →</button></div></section>
+<style>
+.steps{max-width:600px;margin:auto}
+.bar{height:6px;background:rgba(255,255,255,.12);border-radius:9px;margin-bottom:20px;overflow:hidden}
+.bar i{display:block;height:100%;width:25%;background:linear-gradient(90deg,#a855f7,#ec4899);transition:width .4s}
+.step{border:1px solid rgba(255,255,255,.15);border-radius:18px;margin-bottom:12px;background:rgba(255,255,255,.06);transition:.3s}
+.step.open{border-color:#a855f7;box-shadow:0 0 22px rgba(168,85,247,.35)}
+.step button{display:flex;align-items:center;gap:14px;width:100%;padding:16px;background:none;border:0;color:#fff;font-size:17px;font-weight:600;cursor:pointer;text-align:left}
+.step b{width:36px;height:36px;border-radius:50%;background:#1e1b4b;display:grid;place-items:center;flex:none}
+.step.open b,.step.done b{background:#7c3aed}
+.info{max-height:0;overflow:hidden;transition:max-height .4s;padding:0 16px 0 66px;font-size:14px;line-height:1.6;opacity:.85}
+.info p{margin-bottom:12px}
+.step.open .info{max-height:220px}
+</style>
+<script>
+{
+  const steps = [...document.querySelectorAll('.step')];
+  const next = document.getElementById('next');
+  let now = 0;
+  const show = i => {
+    now = i;
+    steps.forEach((s, n) => {
+      s.classList.toggle('open', n === i);
+      s.classList.toggle('done', n < i);
+      s.querySelector('button').setAttribute('aria-expanded', n === i);
+      s.querySelector('b').textContent = n < i ? '✓' : n + 1;
+    });
+    document.querySelector('.bar i').style.width = (i + 1) / steps.length * 100 + '%';
+    next.textContent = i === steps.length - 1 ? 'Start Your Project →' : 'Next Step →';
+  };
+  steps.forEach((s, n) => s.querySelector('button').onclick = () => show(n));
+  next.onclick = () => now < steps.length - 1 ? show(now + 1) : document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  show(0);
+}
+</script>
 <section class="section" id="contact"><h2>Get a <span>Free Consultation</span></h2><p class="sub">Fill in the form and I’ll contact you soon</p>
 <form id="leadForm">
 <input id="name" placeholder="Your Name" maxlength="60" required>
